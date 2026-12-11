@@ -3,38 +3,38 @@ import AxeBuilder from '@axe-core/playwright';
 import { readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-// Derive the expected posting count from the job content collection so this
-// assertion stays correct as roles are added or removed.
-const jobsDir = fileURLToPath(new URL('../src/content/jobs', import.meta.url));
-const expectedRoleCount = readdirSync(jobsDir).filter((f) => f.endsWith('.md')).length;
+// Derive the expected asset count from the asset content collection so this
+// assertion stays correct as assets are added or removed.
+const assetsDir = fileURLToPath(new URL('../src/content/assets', import.meta.url));
+const expectedAssetCount = readdirSync(assetsDir).filter((f) => f.endsWith('.md')).length;
 
-test.describe('Open roles listing', () => {
-    test('shows the roles grid with all postings', async ({ page }) => {
+test.describe('Monitored assets listing', () => {
+    test('shows the assets grid with every monitored asset', async ({ page }) => {
         await page.goto('/');
-        await expect(page.getByRole('heading', { name: 'Open roles' })).toBeVisible();
+        await expect(page.getByRole('heading', { name: 'Monitored assets' })).toBeVisible();
 
-        const grid = page.getByTestId('roles-grid');
+        const grid = page.getByTestId('assets-grid');
         await expect(grid).toBeVisible();
-        await expect(page.getByTestId('role-card')).toHaveCount(expectedRoleCount);
+        await expect(page.getByTestId('asset-card')).toHaveCount(expectedAssetCount);
     });
 
-    test('links through to a role detail page', async ({ page }) => {
+    test('links through to an asset detail page', async ({ page }) => {
         await page.goto('/');
-        const firstCard = page.getByTestId('role-card').first();
-        const title = await firstCard.getByTestId('role-title').textContent();
+        const firstCard = page.getByTestId('asset-card').first();
+        const name = await firstCard.getByTestId('asset-title').textContent();
         await firstCard.click();
-        await expect(page.getByTestId('role-detail-title')).toHaveText(title!.trim());
-        await expect(page.getByTestId('apply-form')).toBeVisible();
+        await expect(page.getByTestId('asset-detail-title')).toHaveText(name!.trim());
+        await expect(page.getByTestId('fault-form')).toBeVisible();
     });
 
-    for (const { title, location } of [
-        { title: 'Senior Frontend Engineer', location: 'Remote (US & Canada)' },
-        { title: 'Financial Analyst', location: 'Woodinville, WA, USA' },
+    for (const { name, location } of [
+        { name: 'Noordhaven Tunnel', location: 'Rotterdam, Zuid-Holland' },
+        { name: 'Spoorhaven Lift Bridge', location: 'Leiden, Zuid-Holland' },
     ]) {
-        test(`keeps ${title} location on details, not starter cards`, async ({ page }) => {
+        test(`keeps ${name} location on details, not starter cards`, async ({ page }) => {
             await page.goto('/');
-            const card = page.getByTestId('role-card').filter({
-                has: page.getByRole('heading', { name: title, exact: true }),
+            const card = page.getByTestId('asset-card').filter({
+                has: page.getByRole('heading', { name, exact: true }),
             });
 
             await expect(card).toBeVisible();

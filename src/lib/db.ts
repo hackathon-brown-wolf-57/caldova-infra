@@ -1,8 +1,8 @@
 /**
- * Database client factory for the anonymous `applications` table.
+ * Database client factory for the anonymous `fault_reports` table.
  *
- * Job postings are content-collection files and never touch this client; the
- * database exists only for the apply flow.
+ * Monitored assets are content-collection files and never touch this client;
+ * the database exists only for the fault-report flow.
  */
 import { drizzle, type LibSQLDatabase } from 'drizzle-orm/libsql';
 import { createClient } from '@libsql/client';
@@ -13,7 +13,7 @@ import * as schema from '../../db/schema';
 export type Database = LibSQLDatabase<typeof schema>;
 
 /** Default local libSQL file used when DATABASE_URL is unset. */
-const DEFAULT_DATABASE_URL = 'file:./.data/careers.db';
+const DEFAULT_DATABASE_URL = 'file:./.data/infra.db';
 
 let cachedDb: Database | undefined;
 
@@ -34,7 +34,7 @@ export function createDatabase(url: string = process.env.DATABASE_URL ?? DEFAULT
     return drizzle(client, { schema });
 }
 
-/** Shared singleton database client used by the apply endpoint. */
+/** Shared singleton database client used by the fault-report endpoint. */
 export function getDatabase(): Database {
     if (!cachedDb) {
         cachedDb = createDatabase();

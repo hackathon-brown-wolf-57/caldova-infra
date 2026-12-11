@@ -1,19 +1,20 @@
 ---
-description: 'Drizzle and libSQL conventions for the applications table'
+description: 'Drizzle and libSQL conventions for the fault_reports table'
 applyTo: 'db/**/*.ts,src/lib/*.ts'
 ---
 
-# Drizzle conventions for Caldova Careers
+# Drizzle conventions for Caldova Infra
 
-The database stores anonymous applications only. Job postings are content collection files and must not be modeled as database tables.
+The database stores anonymous fault reports only. Monitored assets are content collection files and must not be modeled as database tables.
 
 ## Schema boundaries
 
-- `db/schema.ts` defines the single `applications` table.
-- `jobId` is a text logical reference to a `jobs` content entry id; validate it before insert rather than adding a foreign key.
-- `name` and `email` are the required applicant contact fields (no auth/login).
-- `note` and `links` are nullable optional applicant-provided fields.
-- `submittedAt` records when the application was created.
+- `db/schema.ts` defines the single `fault_reports` table.
+- `assetId` is a text logical reference to an `assets` content entry id; validate it before insert rather than adding a foreign key.
+- `reporterName`, `reporterEmail`, `category`, and `description` are required (no auth/login).
+- `category` is limited to the values in `src/types/fault-report.ts`.
+- `reference` is a nullable optional field describing where exactly the fault is.
+- `reportedAt` records when the fault report was created.
 
 ## Database files
 
@@ -21,7 +22,7 @@ The database stores anonymous applications only. Job postings are content collec
 - `db/migrations/` contains generated Drizzle migrations and metadata; commit generated migrations with schema changes.
 - `db/test-helpers.ts` exposes `createTestDatabase()` for migrated in-memory libSQL tests.
 - `src/lib/db.ts` creates runtime database clients with `createDatabase(url)` and `getDatabase()`.
-- `src/lib/applications.ts` owns the standalone Zod `applicationSchema` and injectable `createApplication(db, input)` insert helper.
+- `src/lib/fault-reports.ts` owns the standalone Zod `faultReportSchema` and injectable `createFaultReport(db, input)` insert helper.
 
 ## Migration workflow
 
@@ -30,11 +31,11 @@ The database stores anonymous applications only. Job postings are content collec
 3. Run `npm run db:setup` to apply migrations only.
 4. Commit the schema and generated migration files together.
 
-There is no seed step. Do not add sample-data transforms, deterministic generated role data, or job-posting database rows.
+There is no seed step. Do not add sample-data transforms, generated asset data, or asset database rows.
 
 ## Testing
 
-Unit and integration tests should inject a database from `createTestDatabase()` into `createApplication()`. Never start Astro just to test the database helper.
+Unit and integration tests should inject a database from `createTestDatabase()` into `createFaultReport()`. Never start Astro just to test the database helper.
 
 ## Type checking
 

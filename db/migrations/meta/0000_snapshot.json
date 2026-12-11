@@ -1,11 +1,11 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "fc6622b1-3660-4e3d-bf80-25f832d65ab1",
+  "id": "642b9585-8a14-4f95-ab46-ca69184a3c7a",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
-    "applications": {
-      "name": "applications",
+    "fault_reports": {
+      "name": "fault_reports",
       "columns": {
         "id": {
           "name": "id",
@@ -14,43 +14,50 @@
           "notNull": true,
           "autoincrement": true
         },
-        "job_id": {
-          "name": "job_id",
+        "asset_id": {
+          "name": "asset_id",
           "type": "text",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
         },
-        "name": {
-          "name": "name",
+        "reporter_name": {
+          "name": "reporter_name",
           "type": "text",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
         },
-        "email": {
-          "name": "email",
+        "reporter_email": {
+          "name": "reporter_email",
           "type": "text",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
         },
-        "note": {
-          "name": "note",
+        "category": {
+          "name": "category",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "description": {
+          "name": "description",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "reference": {
+          "name": "reference",
           "type": "text",
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false
         },
-        "links": {
-          "name": "links",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "submitted_at": {
-          "name": "submitted_at",
+        "reported_at": {
+          "name": "reported_at",
           "type": "text",
           "primaryKey": false,
           "notNull": true,

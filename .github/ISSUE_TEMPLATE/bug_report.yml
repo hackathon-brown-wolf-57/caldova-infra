@@ -1,12 +1,12 @@
 name: Bug report
-description: Report a problem in Caldova Careers
+description: Report a problem in Caldova Infra
 title: "[Bug]: "
 labels:
   - bug
 body:
   - type: markdown
     attributes:
-      value: Thanks for helping improve Caldova Careers.
+      value: Thanks for helping improve Caldova Infra.
   - type: textarea
     id: description
     attributes:

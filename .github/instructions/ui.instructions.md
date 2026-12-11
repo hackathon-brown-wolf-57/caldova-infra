@@ -1,14 +1,14 @@
-# Caldova Careers UI strategy
+# Caldova Infra UI strategy
 
-Use this guidance when creating or changing components, pages, and user flows in Caldova Careers.
+Use this guidance when creating or changing components, pages, and user flows in Caldova Infra.
 
 ## Design consistency
 
-Keep the interface professional, calm, and career-focused. Use the dark slate Caldova theme with Royal blue accents for primary actions and important state. Prefer reusable components over one-off page markup.
+Keep the interface professional, calm, and operational: it is used in control rooms and by maintenance engineers in the field. Use the dark slate Caldova theme with Royal blue accents for primary actions and important state. Prefer reusable components over one-off page markup.
 
 ## Reusability
 
-Put shared UI in `src/components/`. Role cards, tags, empty states, headers, and form controls should accept data through props and avoid fetching data themselves.
+Put shared UI in `src/components/`. Asset cards, tags, empty states, headers, and form controls should accept data through props and avoid fetching data themselves.
 
 ## Accessibility
 
@@ -16,8 +16,8 @@ Use native HTML first: links for navigation, buttons for actions, labels for inp
 
 ## Testability
 
-Add stable `data-testid` attributes to repeated or workflow-critical elements. Good examples include `role-card`, `role-detail`, `apply-form`, `apply-submit`, `role-search`, `role-sort`, `department-filter`, and `pagination-next`.
+Add stable `data-testid` attributes to repeated or workflow-critical elements. Good examples include `asset-card`, `asset-detail-title`, `fault-form`, `fault-submit`, `asset-search`, `asset-sort`, `type-filter`, `status-filter`, and `pagination-next`.
 
-## Role examples
+## Asset examples
 
-Role cards should communicate title, department, employment type, remote status, and summary without requiring hover. Location is already shown on role detail pages; adding it to cards is the workshop warm-up exercise. Apply forms should be simple and clear about which fields are required (name and email) versus optional.
+Asset cards should communicate name, asset type, status, vital designation, summary, and last inspection date without requiring hover. Location is already shown on asset detail pages; adding it to cards is the workshop warm-up exercise. Fault-report forms should be simple and clear about which fields are required (name, email, category, and description) versus optional.

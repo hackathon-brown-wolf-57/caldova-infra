@@ -1,6 +1,6 @@
 # Document and apply coding standards
 
-Caldova Careers should model maintainable code for workshop learners. Add lightweight standards for comments, exported functions, and component props, then apply them to the existing codebase.
+Caldova Infra is maintained by several teams, and code for vital infrastructure must be easy to review and audit. Add lightweight standards for comments, exported functions, and component props, then apply them to the existing codebase.
 
 ## Acceptance criteria
 

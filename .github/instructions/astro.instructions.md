@@ -1,25 +1,25 @@
 ---
-description: 'Astro page and component conventions for Caldova Careers'
+description: 'Astro page and component conventions for Caldova Infra'
 applyTo: '**/*.astro'
 ---
 
-# Astro conventions for Caldova Careers
+# Astro conventions for Caldova Infra
 
-Caldova Careers is mostly prerendered Astro 7. Keep pages static unless a route truly needs server execution.
+Caldova Infra is mostly prerendered Astro 7. Keep pages static unless a route truly needs server execution.
 
 ## Rendering model
 
-- `astro.config.mjs` sets `output: 'static'` with `@astrojs/node` only for the on-demand apply endpoint.
+- `astro.config.mjs` sets `output: 'static'` with `@astrojs/node` only for the on-demand fault-report endpoint.
 - `.astro` pages should be prerendered by default.
-- The only server route is `src/pages/api/apply.ts`, which exports `prerender = false`.
-- Dynamic role pages under `src/pages/roles/[slug].astro` should explicitly use `export const prerender = true` and `getStaticPaths()`.
+- The only server route is `src/pages/api/report-fault.ts`, which exports `prerender = false`.
+- Dynamic asset pages under `src/pages/assets/[slug].astro` should explicitly use `export const prerender = true` and `getStaticPaths()`.
 
-## Jobs content collection
+## Assets content collection
 
-Read roles with `getCollection('jobs')`. Map entries into the plain `Job` shape before passing them to helpers or components:
+Read assets with `getCollection('assets')`. Map entries into the plain `Asset` shape before passing them to helpers or components:
 
 ```ts
-const jobs = entries.map((entry) => ({ slug: entry.id, ...entry.data }));
+const assets = entries.map((entry) => ({ slug: entry.id, ...entry.data }));
 ```
 
 When a page needs the Markdown body, render the selected entry:
@@ -28,23 +28,23 @@ When a page needs the Markdown body, render the selected entry:
 const { Content } = await render(entry);
 ```
 
-Use role and department terminology throughout, and do not add database-backed job rows.
+Use asset, asset type, and status terminology throughout, and do not add database-backed asset rows.
 
-## Dynamic role pages
+## Dynamic asset pages
 
-`src/pages/roles/[slug].astro` should enumerate collection entry ids in `getStaticPaths()` and pass the selected entry through `props`. Prefer collection entry ids for URLs because they are stable slugs derived from filenames.
+`src/pages/assets/[slug].astro` should enumerate collection entry ids in `getStaticPaths()` and pass the selected entry through `props`. Prefer collection entry ids for URLs because they are stable slugs derived from filenames.
 
 ## Components and props
 
-Keep reusable UI in `src/components/`. Define and document `Props` when a component accepts structured data, and avoid page-specific data fetching inside presentational components. Components such as `RoleCard` should accept mapped `Job` objects rather than raw collection entries.
+Keep reusable UI in `src/components/`. Define and document `Props` when a component accepts structured data, and avoid page-specific data fetching inside presentational components. Components such as `AssetCard` should accept mapped `Asset` objects rather than raw collection entries.
 
 ## 404 page
 
-Keep `src/pages/404.astro` branded for Caldova Careers. It should help visitors return to open roles and match the dark slate theme.
+Keep `src/pages/404.astro` branded for Caldova Infra. It should help visitors return to the asset list and match the dark slate theme.
 
 ## Testability
 
-Add `data-testid` to workflow-critical interactive elements and repeated cards, such as `role-card`, `role-search`, `role-sort`, `department-filter`, and `apply-submit`. Prefer accessible names that align with visible labels.
+Add `data-testid` to workflow-critical interactive elements and repeated cards, such as `asset-card`, `asset-search`, `asset-sort`, `type-filter`, `status-filter`, and `fault-submit`. Prefer accessible names that align with visible labels.
 
 ## Type checking
 

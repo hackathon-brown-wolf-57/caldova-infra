@@ -1,23 +1,24 @@
-# Caldova Careers
+# Caldova Infra
 
-The careers site for **Caldova**, an AI-native pharmaceutical company. Browse open roles and submit an application with your name and email — no account required.
+The asset-monitoring portal for **Caldova Infra**, a fictional operator of vital infrastructure in the Netherlands. Operators and field engineers browse the tunnels, bridges, locks, pumping stations, and storm-surge barrier the company monitors, check each asset's status and availability, and report a fault with their name and email — no account required.
 
-This is the sample application for the **ICT Group GitHub Copilot workshop**. The [workshop instructions](https://github.com/hackathon-brown-wolf-57/ict-group-copilot-workshop) work in Copilot CLI, VS Code, and the GitHub Copilot app. It's a deliberately small, realistic app: job postings are Markdown content, and the only database-backed feature is the apply flow.
+This is the sample application for the **ICT Group GitHub Copilot workshop**. The [workshop instructions](https://github.com/hackathon-brown-wolf-57/ict-group-copilot-workshop) work in Copilot CLI, VS Code, and the GitHub Copilot app. It's a deliberately small, realistic app: assets are Markdown content, and the only database-backed feature is the fault-report flow. An industrial track adds PLC code in IEC 61131-3 Structured Text with a requirements specification to trace it against.
 
 > [!NOTE]
-> Caldova is a fictional company created for demonstration and training purposes. The roles, locations, and applications in this app are not real.
+> Caldova Infra is a fictional company created for demonstration and training purposes. The assets, locations, figures, and fault reports in this app are not real.
 
 > [!WARNING]
-> This project is a teaching sample for a GitHub Copilot workshop. It is provided as-is for learning and demonstration purposes and is not intended, hardened, or supported for production use.
+> This project is a teaching sample for a GitHub Copilot workshop. It is provided as-is for learning and demonstration purposes and is not intended, hardened, or supported for production use. The Structured Text in `industrial/` is not safety-certified and must never control a real installation.
 
 ## Tech stack
 
-- **[Astro](https://astro.build/)** — static output by default, with a single on-demand route for the apply endpoint (via the `@astrojs/node` adapter)
+- **[Astro](https://astro.build/)** — static output by default, with a single on-demand route for the fault-report endpoint (via the `@astrojs/node` adapter)
 - **[Tailwind CSS v4](https://tailwindcss.com/)** — styling, themed with the Caldova brand palette
-- **Astro Content Collections** — job postings are Markdown + frontmatter in `src/content/jobs/` (validated by a Zod schema)
-- **[Drizzle ORM](https://orm.drizzle.team/) + libSQL (SQLite)** — the `applications` table only
-- **[Vitest](https://vitest.dev/)** — unit tests for pure logic and an integration test for the apply insert
+- **Astro Content Collections** — assets are Markdown + frontmatter in `src/content/assets/` (validated by a Zod schema)
+- **[Drizzle ORM](https://orm.drizzle.team/) + libSQL (SQLite)** — the `fault_reports` table only
+- **[Vitest](https://vitest.dev/)** — unit tests for pure logic and an integration test for the fault-report insert
 - **[Playwright](https://playwright.dev/)** — end-to-end tests (runs against the built Node server)
+- **IEC 61131-3 Structured Text** — the lock-gate controller in `industrial/lock-gate/` (plain text, CODESYS / TwinCAT 3 style; not compiled here)
 
 ## Getting started
 
@@ -34,24 +35,26 @@ npm install
 npm run dev
 ```
 
-`predev` runs `db:setup` (applies the `applications` migration) before starting the dev server at <http://localhost:4321>.
+`predev` runs `db:setup` (applies the `fault_reports` migration) before starting the dev server at <http://localhost:4321>.
 
 ## Data model
 
-- **Job postings** are files, not database rows: one Markdown file per role in `src/content/jobs/`, with frontmatter (`title`, `department`, `location`, `type`, `remote`, `postedDate`, `summary`) and a Markdown body. The schema lives in `src/content.config.ts`.
-- **Applications** are the only relational data: the `applications` table (`db/schema.ts`) stores each submission — a logical `jobId` reference, the applicant's `name` and `email`, and optional `note` / `links`. There is no authentication; the applicant supplies their details directly on the form.
+- **Assets** are files, not database rows: one Markdown file per asset in `src/content/assets/`, with frontmatter (`name`, `type`, `location`, `status`, `vital`, `availability`, `commissioned`, `lastInspection`, `summary`) and a Markdown body. The schema lives in `src/content.config.ts`; the allowed asset types and statuses live in `src/types/asset.ts`.
+- **Fault reports** are the only relational data: the `fault_reports` table (`db/schema.ts`) stores each report — a logical `assetId` reference, the reporter's `reporterName` and `reporterEmail`, a `category`, a `description`, and an optional `reference` to where exactly the fault is. There is no authentication; the reporter supplies their details directly on the form.
 
 ## Project structure
 
-- `src/content/jobs/` — job postings (Markdown + frontmatter)
+- `src/content/assets/` — monitored assets (Markdown + frontmatter)
 - `src/content.config.ts` — content collection schema
-- `src/lib/jobs.ts` — pure helpers over `Job[]` (sorting, formatting)
-- `src/lib/applications.ts` — application validation schema + insert helper
-- `src/lib/db.ts` — Drizzle/libSQL client for the `applications` table
-- `src/pages/` — `index.astro` (listing), `roles/[slug].astro` (detail + apply form), `api/apply.ts` (on-demand endpoint), `thanks.astro`, `about.astro`, `404.astro`
+- `src/types/` — the `Asset` model, asset types and statuses, and fault categories
+- `src/lib/assets.ts` — pure helpers over `Asset[]` (sorting, formatting, status colours)
+- `src/lib/fault-reports.ts` — fault-report validation schema + insert helper
+- `src/lib/db.ts` — Drizzle/libSQL client for the `fault_reports` table
+- `src/pages/` — `index.astro` (asset list), `assets/[slug].astro` (detail + fault-report form), `api/report-fault.ts` (on-demand endpoint), `thanks.astro`, `about.astro`, `404.astro`
 - `src/components/` — reusable `.astro` components
 - `db/` — Drizzle schema, migrations, and migrate/test helpers
 - `e2e-tests/` — Playwright tests
+- `industrial/lock-gate/` — the Lekdijk Lock gate controller (Structured Text) and its requirements
 
 ## Scripts
 
@@ -70,7 +73,9 @@ This repository is a GitHub template. When you create a new repository from it, 
 
 The workflow only runs on repositories created from the template (the `if: ${{ !github.event.repository.is_template }}` guard skips the template itself), and after creating the issues it removes itself and the `.github/bootstrap-issues/` folder in a cleanup commit so it never runs again.
 
-The starter intentionally leaves location labels off role cards while retaining location data and detail-page labels for the workshop warm-up. The **Filter roles by department and location** issue (`workshop:filtering`) starts the longer feature exercise. Filtering, the TSDoc instruction addition, the `quality-checks` skill's results formatting, and `.github/agents/qa.agent.md` are left for learners to implement.
+The starter intentionally leaves location labels off asset cards while retaining location data and detail-page labels for the workshop warm-up. The **Filter assets by type and status** issue (`workshop:filtering`) starts the longer feature exercise. Filtering, the TSDoc instruction addition, the `quality-checks` skill's results formatting, and `.github/agents/qa.agent.md` are left for learners to implement.
+
+The **Trace lock-gate requirements to code and tests** issue (`workshop:industrial`) is the industrial exercise: learners use Copilot to explain the Structured Text in `industrial/lock-gate/`, trace it against `REQUIREMENTS.md`, write a FAT test specification, and fix what they find. Copilot instructions for Structured Text are left for learners to write.
 
 The only bundled skill is `.github/skills/quality-checks/SKILL.md`. The starter includes no custom agents or MCP server configuration: learners configure Playwright MCP in their Copilot surface (Copilot CLI, VS Code, or the GitHub Copilot app) and create the QA agent during the workshop. GitHub MCP is built into Copilot CLI and the GitHub Copilot app and needs no repository server configuration.
 

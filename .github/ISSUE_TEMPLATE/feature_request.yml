@@ -1,17 +1,17 @@
 name: Feature request
-description: Suggest an improvement for Caldova Careers
+description: Suggest an improvement for Caldova Infra
 title: "[Feature]: "
 labels:
   - enhancement
 body:
   - type: markdown
     attributes:
-      value: Thanks for suggesting an improvement for Caldova Careers.
+      value: Thanks for suggesting an improvement for Caldova Infra.
   - type: textarea
     id: problem
     attributes:
       label: Problem or opportunity
-      description: What candidate, visitor, or maintainer need should this address?
+      description: What operator, field engineer, or maintainer need should this address?
     validations:
       required: true
   - type: textarea

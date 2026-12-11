@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// The apply flow writes to the database through an on-demand endpoint, so the
+// The fault-report flow writes to the database through an on-demand endpoint, so the
 // e2e suite runs against the built Node server (not a static preview). A
 // dedicated test database keeps e2e runs isolated from local dev data.
 // The e2e port defaults to Astro's 4321 but can be overridden (e.g. to avoid a

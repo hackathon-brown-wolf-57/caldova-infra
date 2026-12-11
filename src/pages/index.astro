@@ -1,39 +1,40 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
-import RoleCard from '../components/RoleCard.astro';
+import AssetCard from '../components/AssetCard.astro';
 import EmptyState from '../components/EmptyState.astro';
-import { sortByNewest } from '../lib/jobs';
-import type { Job } from '../types/job';
+import { sortByLastInspection } from '../lib/assets';
+import type { Asset } from '../types/asset';
 
 export const prerender = true;
 
-const entries = await getCollection('jobs');
-const jobs: Job[] = sortByNewest(
+const entries = await getCollection('assets');
+const assets: Asset[] = sortByLastInspection(
     entries.map((entry) => ({ slug: entry.id, ...entry.data })),
 );
 ---
 
-<Layout title="Caldova Careers — Open roles">
+<Layout title="Caldova Infra — Monitored assets">
   <div class="py-8">
     <section class="mb-10">
-      <h1 class="text-4xl font-bold text-slate-100 mb-3">Build the future of medicine</h1>
+      <h1 class="text-4xl font-bold text-slate-100 mb-3">Keeping the network moving</h1>
       <p class="text-lg text-slate-400 max-w-2xl">
-        Caldova is an AI-native pharmaceutical company. Explore our open roles
-        and help us bring better treatments to patients faster.
+        Caldova Infra monitors the region's tunnels, bridges, locks, pumping
+        stations, and storm-surge barriers around the clock — so traffic keeps
+        flowing, ships keep moving, and everyone keeps their feet dry.
       </p>
     </section>
 
-    <h2 class="text-2xl font-medium mb-6 text-slate-100">Open roles</h2>
+    <h2 class="text-2xl font-medium mb-6 text-slate-100">Monitored assets</h2>
 
-    {jobs.length === 0 ? (
-      <EmptyState text="There are no open roles right now. Check back soon." />
+    {assets.length === 0 ? (
+      <EmptyState text="No assets are being monitored right now." />
     ) : (
       <div
         class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
-        data-testid="roles-grid"
+        data-testid="assets-grid"
       >
-        {jobs.map((job) => <RoleCard job={job} />)}
+        {assets.map((asset) => <AssetCard asset={asset} />)}
       </div>
     )}
   </div>

@@ -29,4 +29,4 @@ jobs:
 
       - name: Prepare database
         run: npm run db:setup
-        # Applies migrations for the applications table only; jobs are content files, so there is no seed step.
+        # Applies migrations for the fault_reports table only; assets are content files, so there is no seed step.

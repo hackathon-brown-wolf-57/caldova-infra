@@ -1,5 +1,5 @@
 {
-  "name": "Caldova Careers",
+  "name": "Caldova Infra",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:5-24-bookworm",
   "features": {
     "ghcr.io/devcontainers/features/github-cli:1": {},
@@ -18,7 +18,7 @@
   "forwardPorts": [4321],
   "portsAttributes": {
     "4321": {
-      "label": "Caldova Careers",
+      "label": "Caldova Infra",
       "onAutoForward": "notify"
     }
   }

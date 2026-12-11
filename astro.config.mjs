@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import node from '@astrojs/node';
 import tailwindcss from '@tailwindcss/vite';
 
-// The site is prerendered by default (static output). Only the anonymous apply
+// The site is prerendered by default (static output). Only the anonymous fault-report
 // endpoint opts into on-demand rendering (`export const prerender = false`), so
 // a Node adapter is required to build and run that single server route.
 // https://astro.build/config

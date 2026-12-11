@@ -1,5 +1,5 @@
 ---
-description: 'Playwright end-to-end testing conventions for Caldova Careers'
+description: 'Playwright end-to-end testing conventions for Caldova Infra'
 applyTo: '**/*.spec.ts'
 ---
 
@@ -9,11 +9,11 @@ Playwright specs live in `e2e-tests/` and exercise user-visible flows against th
 
 ## Runtime model
 
-The suite uses `webServer.command: 'npm run build && npm run start'` because the apply flow writes through an on-demand endpoint. Do not switch e2e tests to `astro preview`. The port defaults to `4321` and can be overridden with `PLAYWRIGHT_PORT`; the config passes `DATABASE_URL: 'file:./.data/e2e.db'`, `HOST`, and `PORT` to the server.
+The suite uses `webServer.command: 'npm run build && npm run start'` because the fault-report flow writes through an on-demand endpoint. Do not switch e2e tests to `astro preview`. The port defaults to `4321` and can be overridden with `PLAYWRIGHT_PORT`; the config passes `DATABASE_URL: 'file:./.data/e2e.db'`, `HOST`, and `PORT` to the server.
 
 ## Locator strategy
 
-Prefer role-based locators and accessible names. Use `data-testid` for repeated cards and workflow-critical controls when roles are not enough, such as `role-card`, `apply-submit`, `role-search`, and pagination controls.
+Prefer role-based locators and accessible names. Use `data-testid` for repeated cards and workflow-critical controls when roles are not enough, such as `asset-card`, `fault-submit`, `asset-search`, and pagination controls.
 
 ## Assertions
 
@@ -21,7 +21,7 @@ Use web-first assertions such as `toBeVisible()`, `toHaveURL()`, `toHaveText()`,
 
 ## Project scenarios
 
-Cover the roles listing, role detail pages, and the apply flow. The core scenarios should verify that all role cards render, axe accessibility checks pass, and submitting an application navigates to `/thanks`.
+Cover the asset listing, asset detail pages, and the fault-report flow. The core scenarios should verify that all asset cards render, axe accessibility checks pass, and submitting a fault report navigates to `/thanks`.
 
 ## Test organization
 

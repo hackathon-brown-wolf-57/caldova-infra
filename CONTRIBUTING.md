@@ -1,13 +1,13 @@
-# Contributing to Caldova Careers
+# Contributing to Caldova Infra
 
-Thank you for your interest in contributing to Caldova Careers! Your help is essential for keeping this GitHub Copilot workshop sample small, realistic, and easy to learn from.
+Thank you for your interest in contributing to Caldova Infra! Your help is essential for keeping this GitHub Copilot workshop sample small, realistic, and easy to learn from.
 
 Contributions to this project are [released](https://help.github.com/articles/github-terms-of-service/#6-contributions-under-repository-license) to the public under the [project's open source license](LICENSE).
 
 Please note that this project is released with a [Contributor Code of Conduct][code-of-conduct]. By participating in this project you agree to abide by its terms.
 
 > [!NOTE]
-> Caldova is a fictional company created for demonstration and training purposes. The roles, locations, and applications in this app are not real.
+> Caldova is a fictional company created for demonstration and training purposes. The assets, locations, figures, and fault reports in this app are not real.
 
 ## Getting Started
 
@@ -22,8 +22,8 @@ Before you can run and test the application locally, you'll need to install:
 
 1. Fork and clone the repository:
    ```bash
-   git clone https://github.com/YOUR-USERNAME/caldova-careers.git
-   cd caldova-careers
+   git clone https://github.com/YOUR-USERNAME/caldova-infra.git
+   cd caldova-infra
    ```
 
 2. Install dependencies:
@@ -39,23 +39,24 @@ Before you can run and test the application locally, you'll need to install:
 
 4. Open your browser to [http://localhost:4321](http://localhost:4321)
 
-`predev` runs `db:setup` (applies the `applications` migration) before starting the dev server.
+`predev` runs `db:setup` (applies the `fault_reports` migration) before starting the dev server.
 
 ## Project Structure
 
-- `src/content/jobs/` - job postings (Markdown + frontmatter)
-- `src/content.config.ts` - the `jobs` content collection schema
-- `src/lib/` - pure helpers over `Job[]` and the application validation/insert helpers
+- `src/content/assets/` - monitored assets (Markdown + frontmatter)
+- `src/content.config.ts` - the `assets` content collection schema
+- `src/lib/` - pure helpers over `Asset[]` and the fault-report validation/insert helpers
 - `src/` - Astro pages, layouts, components, styles, and types
 - `db/` - Drizzle schema, migrations, and migrate/test helpers
 - `e2e-tests/` - Playwright E2E tests
+- `industrial/lock-gate/` - Structured Text gate controller and its requirements (industrial exercise)
 
 ## Making Changes
 
 ### Data Layer (content collections + Drizzle)
 
-- Job postings are Markdown files in `src/content/jobs/`, not database rows. Do not add jobs to the database or create seed data.
-- Applications are the only database-backed feature. Define tables in `db/schema.ts`; generate a migration with `npm run db:generate` after schema changes.
+- Assets are Markdown files in `src/content/assets/`, not database rows. Do not add assets to the database or create seed data.
+- Fault reports are the only database-backed feature. Define tables in `db/schema.ts`; generate a migration with `npm run db:generate` after schema changes.
 - Use explicit type hints for all exported function parameters and return values.
 - Keep data-access helpers in `src/lib/` with an injectable `db` argument so they stay unit-testable.
 - Add or update Vitest tests for any data-layer change and run them before submitting: `npm run test:unit`
@@ -73,7 +74,7 @@ Before you can run and test the application locally, you'll need to install:
 
 ### Issues
 
-Change requests should start with an issue. You're welcome to file the issue alongside the PR, but an issue is required except for the workshop's first location-label warm-up PR, which starts from a prompt. Normal feature PRs, including the workshop's department and location filtering feature, still require an issue.
+Change requests should start with an issue. You're welcome to file the issue alongside the PR, but an issue is required except for the workshop's first location-label warm-up PR, which starts from a prompt. Normal feature PRs, including the workshop's type and status filtering feature, still require an issue.
 
 ### Workflow
 
@@ -112,7 +113,7 @@ Change requests should start with an issue. You're welcome to file the issue alo
 
 ## Reporting Issues
 
-Found a bug or have a feature request? Please [open an issue](https://github.com/github-samples/caldova-careers/issues/new) with:
+Found a bug or have a feature request? Please [open an issue](../../issues/new/choose) with:
 
 - A clear, descriptive title
 - Steps to reproduce (for bugs)
@@ -127,6 +128,6 @@ Found a bug or have a feature request? Please [open an issue](https://github.com
 - [Writing Good Commit Messages](http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html)
 - [GitHub Help](https://help.github.com)
 
-[fork]: https://github.com/github-samples/caldova-careers/fork
-[pr]: https://github.com/github-samples/caldova-careers/compare
+[fork]: ../../fork
+[pr]: ../../compare
 [code-of-conduct]: CODE_OF_CONDUCT.md
